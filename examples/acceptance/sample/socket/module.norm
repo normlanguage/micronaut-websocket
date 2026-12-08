@@ -4,7 +4,7 @@ Module module() {
     version: 1,
     dependencies: [
       dependency(repository: "norm", name: "java.base", version: 1),
-      dependency(repository: "github", name: "micronaut.websocket", version: 4),
+      dependency(repository: "github", name: "micronaut.websocket", version: 5),
       dependency(repository: "github", name: "netty.buffer", version: 4),
       dependency(repository: "github", name: "micronaut.core", version: 7),
       dependency(repository: "github", name: "micronaut.http", version: 6),

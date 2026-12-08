@@ -1,3 +1,5 @@
+import netty.buffer.buffer.ByteBuf
+import netty.buffer.buffer.byteBufUtilGetBytes
 import micronaut.websocket.WebSocketSession
 import micronaut.websocket.annotation.OnMessage
 import micronaut.websocket.annotation.ServerWebSocket
@@ -15,10 +17,20 @@ public class EchoSocket {
   }
 }
 
+
+@ServerWebSocket(value: "/sample/echo/binary")
+public class BinaryEchoSocket {
+  @OnMessage()
+  Void onMessage(ByteBuf message, WebSocketSession session) {
+    session.sendAsync(arg0: byteBufUtilGetBytes(arg0: message))
+  }
+}
+
 Module module() {
   module(dependencies: [
     dependency(repository: "github", name: "micronaut.web", version: 11),
-    dependency(repository: "github", name: "micronaut.websocket", version: 4)
+    dependency(repository: "github", name: "micronaut.websocket", version: 5),
+    dependency(repository: "github", name: "netty.buffer", version: 4)
   ])
 }
 

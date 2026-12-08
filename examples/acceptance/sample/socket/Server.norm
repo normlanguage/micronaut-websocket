@@ -3,6 +3,8 @@ package sample.socket
 import micronaut.inject.context.applicationContextRun
 import micronaut.inject.javaStringArrayNew
 import micronaut.runtime.runtime.server.EmbeddedServer
+import netty.buffer.buffer.ByteBuf
+import netty.buffer.buffer.byteBufUtilGetBytes
 import micronaut.websocket.WebSocketSession
 import micronaut.websocket.annotation.OnMessage
 import micronaut.websocket.annotation.ServerWebSocket
@@ -15,6 +17,15 @@ class EchoSocket {
   @OnMessage()
   Void onMessage(String message, WebSocketSession session) {
     session.sendAsync(arg0: "echo:" + message)
+  }
+}
+
+
+@ServerWebSocket(value: "/echo/binary")
+class BinaryEchoSocket {
+  @OnMessage()
+  Void onMessage(ByteBuf message, WebSocketSession session) {
+    session.sendAsync(arg0: byteBufUtilGetBytes(arg0: message))
   }
 }
 

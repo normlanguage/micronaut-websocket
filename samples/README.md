@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[hello.norm](hello.norm) is a single-file consumer that serves `/sample/echo` on `127.0.0.1:18769`. Its `@OnMessage` handler replies asynchronously. [verify.mjs](verify.mjs) opens a real WebSocket, sends `Norm`, and asserts the reply `echo:Norm` using Node.js 24 or newer.
+[hello.norm](hello.norm) serves text at /sample/echo and binary messages at /sample/echo/binary on 127.0.0.1:18769. The binary handler copies the readable Netty buffer into a Java byte array before sending. [verify.mjs](verify.mjs) uses a real WebSocket client from Node.js 24 or newer to check both frame types and compare the returned bytes.
 
 From the repository root, start the server:
 
@@ -16,4 +16,4 @@ In another terminal:
 node samples/verify.mjs
 ```
 
-Expected output: `echo:Norm`. Stop the server with Ctrl+C. The existing [acceptance project](../examples/acceptance/sample/socket/) and [test script](../scripts/acceptance.mjs) remain independent integration evidence.
+The verifier prints **Text and binary echoes passed**. Stop the server with Ctrl+C. [CI](../scripts/acceptance.mjs) uses the same verifier against a server on a dynamically assigned port.

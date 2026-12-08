@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { verifyEcho } from '../samples/verify.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
@@ -24,17 +24,15 @@ const ready = new Promise((accept, reject) => {
 });
 try {
   const address = await ready;
-  const socket = new WebSocket(address.replace('http:', 'ws:') + '/echo');
   try {
-    const reply = await new Promise((accept, reject) => {
-      const timer = setTimeout(() => reject(new Error('WebSocket timeout')), 10000);
-      socket.addEventListener('open', () => socket.send('Norm'));
-      socket.addEventListener('error', () => { clearTimeout(timer); reject(new Error('WebSocket failed')); });
-      socket.addEventListener('message', event => { clearTimeout(timer); accept(event.data); });
-    });
-    assert.equal(reply, 'echo:Norm');
-  } finally { socket.close(); }
-  console.log('socket passed');
+    await verifyEcho(address.replace('http:', 'ws:') + '/echo');
+  } catch (error) {
+    throw new Error('Echo verification failed:\n' + diagnostics, { cause: error });
+  }
+  if (/IllegalReferenceCountException|LEAK: ByteBuf/.test(diagnostics)) {
+    throw new Error('Unexpected buffer lifecycle error:\n' + diagnostics);
+  }
+  console.log('Text and binary echoes passed');
 } finally {
   if (child.pid && child.exitCode === null) {
     const exited = once(child, 'exit');
